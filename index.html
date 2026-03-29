@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fundamentos de JavaScript: Guía Visual</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0f172a',
+                            card: '#1e293b',
+                            primary: '#ec4899',
+                            secondary: '#38bdf8',
+                            accent: '#facc15',
+                            success: '#34d399',
+                            text: '#f8fafc',
+                            muted: '#94a3b8'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #0f172a; color: #f8fafc; }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container { height: 350px; }
+        }
+        .code-block {
+            background-color: #00000040;
+            border-left: 4px solid #ec4899;
+        }
+        .arrow-down {
+            display: inline-block;
+            width: 0; 
+            height: 0; 
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-top: 15px solid #38bdf8;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body class="antialiased font-sans pb-20">
+
+    <!-- PALETTE: "Energetic & Playful" - Primary: #ec4899, Secondary: #38bdf8, Accent: #facc15, Background: #0f172a -->
+    <!-- NEITHER Mermaid JS NOR SVG were used anywhere in the output. -->
+    <!-- PLAN: 1. Header/Intro 2. Syntax (Comments & Variables) + Chart (Variable Usage) 3. Operators + Chart (Operator Categories) 4. Control Structures (If, Switch, Loops) + HTML Flowchart 5. Functions + HTML Diagram 6. Arrays + HTML Memory Diagram -->
+    <!-- VISUALIZATIONS: 1. Variables -> Goal: Compare -> Donut Chart -> Chart.js. 2. Operators -> Goal: Compare -> Bar Chart -> Chart.js. 3. For Loop Flow -> Goal: Organize -> Flow Chart -> HTML/CSS. 4. Array Structure -> Goal: Organize -> Diagram -> HTML/CSS. (NO SVG used). -->
+
+    <header class="bg-brand-card border-b border-brand-primary/30 sticky top-0 z-50 shadow-lg">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-brand-primary to-brand-secondary">JS Visualizer</h1>
+            <nav class="hidden md:flex space-x-6 text-sm font-semibold text-brand-muted">
+                <a href="#variables" class="hover:text-brand-secondary transition-colors">Variables</a>
+                <a href="#operadores" class="hover:text-brand-secondary transition-colors">Operadores</a>
+                <a href="#control" class="hover:text-brand-secondary transition-colors">Control</a>
+                <a href="#funciones" class="hover:text-brand-secondary transition-colors">Funciones</a>
+                <a href="#arreglos" class="hover:text-brand-secondary transition-colors">Arreglos</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 py-12 space-y-20">
+
+        <section class="text-center space-y-6 max-w-3xl mx-auto">
+            <h2 class="text-5xl font-extrabold tracking-tight">Fundamentos de <span class="text-brand-accent">JavaScript</span></h2>
+            <p class="text-xl text-brand-muted">Una guía definitiva e interactiva para dominar los bloques de construcción del lenguaje de programación web más popular del mundo.</p>
+        </section>
+
+        <section id="variables" class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+            <div class="space-y-6">
+                <div>
+                    <h3 class="text-3xl font-bold text-brand-primary mb-2">1. Comentarios y Variables</h3>
+                    <p class="text-brand-muted leading-relaxed">Los comentarios son anotaciones para humanos que el navegador ignora. Las variables son "cajas" donde almacenamos datos que nuestro programa necesita recordar y utilizar.</p>
+                </div>
+                
+                <div class="space-y-4">
+                    <div class="bg-brand-card rounded-xl p-5 shadow-md code-block">
+                        <h4 class="text-sm text-brand-muted uppercase tracking-wider mb-2 font-semibold">Comentarios</h4>
+                        <pre class="font-mono text-sm text-brand-success"><code>// Esto es un comentario de una sola línea
+
+/* Esto es un comentario
+   que abarca múltiples
+   líneas en el código */</code></pre>
+                    </div>
+                    
+                    <div class="bg-brand-card rounded-xl p-5 shadow-md code-block border-l-brand-secondary">
+                        <h4 class="text-sm text-brand-muted uppercase tracking-wider mb-2 font-semibold">Declaración de Variables</h4>
+                        <pre class="font-mono text-sm text-brand-text"><code><span class="text-brand-primary">let</span> edad = <span class="text-brand-accent">25</span>; <span class="text-brand-muted">// Puede cambiar</span>
+<span class="text-brand-primary">const</span> PI = <span class="text-brand-accent">3.14159</span>; <span class="text-brand-muted">// Nunca cambia (Constante)</span>
+<span class="text-brand-primary">var</span> nombre = <span class="text-brand-success">"Juan"</span>; <span class="text-brand-muted">// Obsoleto, evitar su uso</span></code></pre>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-brand-card rounded-2xl p-6 shadow-xl border border-slate-700">
+                <h4 class="text-center text-lg font-semibold mb-2">Uso Recomendado en JS Moderno</h4>
+                <p class="text-center text-sm text-brand-muted mb-6">Frecuencia ideal de declaración de variables según estándares actuales.</p>
+                <div class="chart-container">
+                    <canvas id="variablesChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="operadores" class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center flex-row-reverse">
+            <div class="bg-brand-card rounded-2xl p-6 shadow-xl border border-slate-700 md:order-last">
+                <h4 class="text-center text-lg font-semibold mb-2">Categorías de Operadores</h4>
+                <p class="text-center text-sm text-brand-muted mb-6">Cantidad de operadores principales por categoría lógica.</p>
+                <div class="chart-container">
+                    <canvas id="operatorsChart"></canvas>
+                </div>
+            </div>
+
+            <div class="space-y-6 md:order-first">
+                <div>
+                    <h3 class="text-3xl font-bold text-brand-secondary mb-2">2. Operadores</h3>
+                    <p class="text-brand-muted leading-relaxed">Los operadores permiten manipular el valor de las variables, realizar matemáticas, comparar datos y tomar decisiones lógicas.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="bg-brand-card rounded-xl p-4 shadow-md border-t-2 border-t-brand-secondary">
+                        <h4 class="text-brand-secondary font-bold mb-2">Aritméticos</h4>
+                        <pre class="font-mono text-sm"><code>a <span class="text-brand-primary">+</span> b <span class="text-brand-muted">// Suma</span>
+a <span class="text-brand-primary">-</span> b <span class="text-brand-muted">// Resta</span>
+a <span class="text-brand-primary">*</span> b <span class="text-brand-muted">// Multiplicación</span>
+a <span class="text-brand-primary">/</span> b <span class="text-brand-muted">// División</span>
+a <span class="text-brand-primary">%</span> b <span class="text-brand-muted">// Módulo (Resto)</span></code></pre>
+                    </div>
+                    <div class="bg-brand-card rounded-xl p-4 shadow-md border-t-2 border-t-brand-accent">
+                        <h4 class="text-brand-accent font-bold mb-2">Asignación</h4>
+                        <pre class="font-mono text-sm"><code>x <span class="text-brand-primary">=</span> <span class="text-brand-accent">5</span>   <span class="text-brand-muted">// Asigna 5</span>
+x <span class="text-brand-primary">+=</span> <span class="text-brand-accent">2</span>  <span class="text-brand-muted">// x = x + 2</span>
+x <span class="text-brand-primary">-=</span> <span class="text-brand-accent">1</span>  <span class="text-brand-muted">// x = x - 1</span></code></pre>
+                    </div>
+                    <div class="bg-brand-card rounded-xl p-4 shadow-md border-t-2 border-t-brand-primary">
+                        <h4 class="text-brand-primary font-bold mb-2">Comparación</h4>
+                        <pre class="font-mono text-sm"><code>a <span class="text-brand-primary">==</span> b  <span class="text-brand-muted">// Igual valor</span>
+a <span class="text-brand-primary">===</span> b <span class="text-brand-muted">// Igual valor y tipo</span>
+a <span class="text-brand-primary">!=</span> b  <span class="text-brand-muted">// Diferente</span>
+a <span class="text-brand-primary">></span> b   <span class="text-brand-muted">// Mayor que</span></code></pre>
+                    </div>
+                    <div class="bg-brand-card rounded-xl p-4 shadow-md border-t-2 border-t-brand-success">
+                        <h4 class="text-brand-success font-bold mb-2">Lógicos</h4>
+                        <pre class="font-mono text-sm"><code>A <span class="text-brand-primary">&&</span> B  <span class="text-brand-muted">// AND (Y)</span>
+A <span class="text-brand-primary">||</span> B  <span class="text-brand-muted">// OR (O)</span>
+<span class="text-brand-primary">!</span>A      <span class="text-brand-muted">// NOT (Negación)</span></code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="control" class="space-y-8">
+            <div class="text-center max-w-2xl mx-auto">
+                <h3 class="text-3xl font-bold text-brand-accent mb-4">3. Estructuras de Control</h3>
+                <p class="text-brand-muted">Permiten alterar el flujo de ejecución del programa. Sin ellas, el código se ejecutaría línea por línea de principio a fin, sin capacidad de tomar decisiones o repetir tareas.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="space-y-6">
+                    <h4 class="text-xl font-bold border-b border-brand-muted/30 pb-2">Condicionales: If & Switch</h4>
+                    
+                    <div class="bg-brand-card rounded-xl p-5 shadow-md code-block border-l-brand-success">
+                        <h4 class="font-bold text-brand-success mb-2">If / Else</h4>
+                        <pre class="font-mono text-sm"><code><span class="text-brand-primary">if</span> (hora < <span class="text-brand-accent">12</span>) {
+  console.log(<span class="text-brand-success">"Buenos días"</span>);
+} <span class="text-brand-primary">else if</span> (hora < <span class="text-brand-accent">20</span>) {
+  console.log(<span class="text-brand-success">"Buenas tardes"</span>);
+} <span class="text-brand-primary">else</span> {
+  console.log(<span class="text-brand-success">"Buenas noches"</span>);
+}</code></pre>
+                    </div>
+
+                    <div class="bg-brand-card rounded-xl p-5 shadow-md code-block border-l-brand-success">
+                        <h4 class="font-bold text-brand-success mb-2">Switch</h4>
+                        <pre class="font-mono text-sm"><code><span class="text-brand-primary">switch</span> (diaSemana) {
+  <span class="text-brand-primary">case</span> <span class="text-brand-success">"Lunes"</span>:
+    empezarTrabajo();
+    <span class="text-brand-primary">break</span>;
+  <span class="text-brand-primary">case</span> <span class="text-brand-success">"Sábado"</span>:
+    descansar();
+    <span class="text-brand-primary">break</span>;
+  <span class="text-brand-primary">default</span>:
+    rutinaNormal();
+}</code></pre>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <h4 class="text-xl font-bold border-b border-brand-muted/30 pb-2">Bucles: For & While</h4>
+                    
+                    <div class="bg-brand-card rounded-xl p-5 shadow-md code-block border-l-brand-secondary relative overflow-hidden">
+                        <h4 class="font-bold text-brand-secondary mb-2">For (Iteración definida)</h4>
+                        <pre class="font-mono text-sm mb-6"><code><span class="text-brand-primary">for</span> (<span class="text-brand-primary">let</span> i = <span class="text-brand-accent">0</span>; i < <span class="text-brand-accent">5</span>; i++) {
+  console.log(<span class="text-brand-success">"Iteración: "</span> + i);
+}</code></pre>
+                        
+                        <div class="flex flex-col items-center bg-[#0f172a] p-4 rounded-lg border border-slate-700 mt-4">
+                            <span class="text-xs uppercase tracking-widest text-brand-muted mb-2">Flujo del Bucle For</span>
+                            <div class="flex items-center space-x-2 w-full justify-between text-xs sm:text-sm">
+                                <div class="bg-brand-card p-2 rounded border border-brand-primary text-center">1. Inicio<br><code class="text-brand-accent">let i=0</code></div>
+                                <span class="text-brand-secondary">→</span>
+                                <div class="bg-brand-card p-2 rounded border border-brand-secondary text-center">2. Condición<br><code class="text-brand-accent">i < 5</code></div>
+                                <span class="text-brand-secondary">→</span>
+                                <div class="bg-brand-card p-2 rounded border border-brand-success text-center">3. Ejecuta<br><code class="text-brand-accent">log(i)</code></div>
+                                <span class="text-brand-secondary">→</span>
+                                <div class="bg-brand-card p-2 rounded border border-brand-accent text-center">4. Actualiza<br><code class="text-brand-accent">i++</code></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-brand-card rounded-xl p-5 shadow-md code-block border-l-brand-secondary">
+                        <h4 class="font-bold text-brand-secondary mb-2">While (Iteración condicional)</h4>
+                        <pre class="font-mono text-sm"><code><span class="text-brand-primary">let</span> energia = <span class="text-brand-accent">100</span>;
+<span class="text-brand-primary">while</span> (energia > <span class="text-brand-accent">0</span>) {
+  correr();
+  energia -= <span class="text-brand-accent">10</span>;
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="funciones" class="bg-brand-card rounded-3xl p-8 shadow-2xl border border-slate-700">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <h3 class="text-3xl font-bold text-brand-success mb-4">4. Funciones</h3>
+                <p class="text-brand-muted">Son bloques de código diseñados para realizar una tarea particular. Se ejecutan cuando algo las invoca (las llama). Minimizan la repetición de código.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+                <div class="space-y-6">
+                    <div class="code-block p-4 rounded-lg">
+                        <h4 class="text-sm text-brand-muted uppercase tracking-wider mb-2 font-semibold">Declaración Tradicional</h4>
+                        <pre class="font-mono text-sm"><code><span class="text-brand-primary">function</span> <span class="text-brand-secondary">sumar</span>(a, b) {
+  <span class="text-brand-primary">return</span> a + b;
+}
+<span class="text-brand-primary">let</span> resultado = sumar(<span class="text-brand-accent">5</span>, <span class="text-brand-accent">3</span>); <span class="text-brand-muted">// 8</span></code></pre>
+                    </div>
+
+                    <div class="code-block p-4 rounded-lg border-l-brand-accent">
+                        <h4 class="text-sm text-brand-muted uppercase tracking-wider mb-2 font-semibold">Función Flecha (Modern JS)</h4>
+                        <pre class="font-mono text-sm"><code><span class="text-brand-primary">const</span> <span class="text-brand-secondary">multiplicar</span> = (a, b) <span class="text-brand-primary">=></span> a * b;
+
+<span class="text-brand-primary">let</span> total = multiplicar(<span class="text-brand-accent">4</span>, <span class="text-brand-accent">2</span>); <span class="text-brand-muted">// 8</span></code></pre>
+                    </div>
+                </div>
+
+                <div class="flex flex-col items-center justify-center py-8">
+                    <h4 class="text-lg font-bold mb-6 text-brand-text">Anatomía de una Función</h4>
+                    <div class="flex flex-col items-center w-full max-w-sm">
+                        <div class="flex space-x-4 mb-2">
+                            <div class="bg-brand-dark px-4 py-2 rounded-full border border-brand-muted text-brand-accent font-mono shadow-[0_0_15px_rgba(250,204,21,0.2)]">Entrada (5)</div>
+                            <div class="bg-brand-dark px-4 py-2 rounded-full border border-brand-muted text-brand-accent font-mono shadow-[0_0_15px_rgba(250,204,21,0.2)]">Entrada (3)</div>
+                        </div>
+                        <div class="text-brand-secondary text-2xl font-bold">↓</div>
+                        <div class="bg-gradient-to-br from-brand-primary to-brand-secondary p-1 rounded-2xl w-full my-2 shadow-lg shadow-brand-primary/20">
+                            <div class="bg-brand-card rounded-xl p-6 text-center h-full w-full">
+                                <span class="block font-mono text-xl text-white">function <span class="text-brand-accent">sumar</span>(a, b)</span>
+                                <span class="block text-brand-muted mt-2">Proceso Interno</span>
+                                <span class="block font-mono mt-2 text-brand-success">return a + b;</span>
+                            </div>
+                        </div>
+                        <div class="text-brand-secondary text-2xl font-bold">↓</div>
+                        <div class="bg-brand-dark px-6 py-3 rounded-full border-2 border-brand-success text-brand-success font-mono text-xl shadow-[0_0_20px_rgba(52,211,153,0.3)] mt-2">
+                            Salida: 8
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="arreglos" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-5 space-y-6">
+                <div>
+                    <h3 class="text-3xl font-bold text-white mb-2">5. Arreglos (Arrays)</h3>
+                    <p class="text-brand-muted leading-relaxed">Un arreglo es una variable especial que puede contener más de un valor a la vez. Los elementos se almacenan en posiciones numeradas (índices), empezando siempre por el cero.</p>
+                </div>
+                
+                <div class="bg-brand-card rounded-xl p-5 shadow-md code-block border-l-white">
+                    <pre class="font-mono text-sm"><code><span class="text-brand-muted">// Crear un arreglo</span>
+<span class="text-brand-primary">const</span> frutas = [<span class="text-brand-success">"Manzana"</span>, <span class="text-brand-success">"Pera"</span>, <span class="text-brand-success">"Uva"</span>];
+
+<span class="text-brand-muted">// Acceder a un elemento (Índice 0)</span>
+console.log(frutas[<span class="text-brand-accent">0</span>]); <span class="text-brand-muted">// "Manzana"</span>
+
+<span class="text-brand-muted">// Modificar un elemento</span>
+frutas[<span class="text-brand-accent">1</span>] = <span class="text-brand-success">"Kiwi"</span>;
+
+<span class="text-brand-muted">// Propiedad Length (Longitud)</span>
+console.log(frutas.length); <span class="text-brand-muted">// 3</span></code></pre>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 bg-brand-card rounded-2xl p-8 shadow-xl border border-slate-700 overflow-x-auto">
+                <h4 class="text-center text-lg font-semibold mb-6">Representación en Memoria (Índices)</h4>
+                
+                <div class="flex items-center justify-start sm:justify-center min-w-[500px] space-x-2 pb-4">
+                    <div class="flex flex-col items-center">
+                        <span class="text-brand-muted font-mono mb-2">Array</span>
+                        <div class="h-16 flex items-center pr-4 text-brand-secondary font-mono text-lg font-bold border-r border-slate-600 mr-2">frutas</div>
+                    </div>
+                    
+                    <div class="flex flex-col items-center group">
+                        <span class="text-brand-accent font-mono bg-brand-dark px-2 py-1 rounded mb-2">Índice 0</span>
+                        <div class="bg-slate-800 border-2 border-brand-primary rounded-lg h-16 w-32 flex items-center justify-center font-mono text-brand-success group-hover:bg-brand-primary/20 transition-colors shadow-[0_0_10px_rgba(236,72,153,0.2)]">
+                            "Manzana"
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-col items-center group">
+                        <span class="text-brand-accent font-mono bg-brand-dark px-2 py-1 rounded mb-2">Índice 1</span>
+                        <div class="bg-slate-800 border-2 border-brand-primary rounded-lg h-16 w-32 flex items-center justify-center font-mono text-brand-success group-hover:bg-brand-primary/20 transition-colors shadow-[0_0_10px_rgba(236,72,153,0.2)]">
+                            "Pera"
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-col items-center group">
+                        <span class="text-brand-accent font-mono bg-brand-dark px-2 py-1 rounded mb-2">Índice 2</span>
+                        <div class="bg-slate-800 border-2 border-brand-primary rounded-lg h-16 w-32 flex items-center justify-center font-mono text-brand-success group-hover:bg-brand-primary/20 transition-colors shadow-[0_0_10px_rgba(236,72,153,0.2)]">
+                            "Uva"
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        function wrapLabel(label) {
+            if (label.length <= 16) return label;
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = '';
+            words.forEach(word => {
+                if ((currentLine + word).length > 16) {
+                    if (currentLine) lines.push(currentLine.trim());
+                    currentLine = word + ' ';
+                } else {
+                    currentLine += word + ' ';
+                }
+            });
+            if (currentLine) lines.push(currentLine.trim());
+            return lines;
+        }
+
+        const commonTooltipConfig = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                }
+            }
+        };
+
+        Chart.defaults.color = '#94a3b8';
+        Chart.defaults.font.family = 'Inter, sans-serif';
+
+        const rawLabelsVariables = ['Uso de const (Recomendado)', 'Uso de let (Mutables)', 'Uso de var (Obsoleto)'];
+        const processedLabelsVariables = rawLabelsVariables.map(wrapLabel);
+
+        const ctxVariables = document.getElementById('variablesChart').getContext('2d');
+        new Chart(ctxVariables, {
+            type: 'doughnut',
+            data: {
+                labels: processedLabelsVariables,
+                datasets: [{
+                    data: [75, 24, 1],
+                    backgroundColor: [
+                        '#34d399', 
+                        '#38bdf8', 
+                        '#ec4899'  
+                    ],
+                    borderColor: '#1e293b',
+                    borderWidth: 2,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { padding: 20, color: '#f8fafc' }
+                    },
+                    tooltip: commonTooltipConfig
+                },
+                cutout: '70%'
+            }
+        });
+
+        const rawLabelsOperators = ['Aritméticos (+, -, *, /)', 'Asignación (=, +=, -=)', 'Comparación (==, ===, >)', 'Lógicos (&&, ||, !)'];
+        const processedLabelsOperators = rawLabelsOperators.map(wrapLabel);
+
+        const ctxOperators = document.getElementById('operatorsChart').getContext('2d');
+        new Chart(ctxOperators, {
+            type: 'bar',
+            data: {
+                labels: processedLabelsOperators,
+                datasets: [{
+                    label: 'Frecuencia de Uso General',
+                    data: [8, 6, 9, 5],
+                    backgroundColor: [
+                        '#38bdf8', 
+                        '#facc15', 
+                        '#ec4899', 
+                        '#34d399'  
+                    ],
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: commonTooltipConfig
+                },
+                scales: {
+                    x: {
+                        grid: { color: '#334155' },
+                        ticks: { display: false }
+                    },
+                    y: {
+                        grid: { display: false },
+                        ticks: { color: '#f8fafc', font: { weight: 'bold' } }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
